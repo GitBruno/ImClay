@@ -16,3 +16,6 @@ cmake_install.cmake
 *.ini
 imgui.ini
 imgui_*.ini
+bizzbee.ini
+*.sqlite
+data/

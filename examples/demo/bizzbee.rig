@@ -1,0 +1,258 @@
+{
+  "rig": "0.24.0",
+  "document": {
+    "title": "Bizzbee",
+    "author": "Bizzbee",
+    "defaultUnit": "px",
+    "colorSpace": "srgb"
+  },
+  "entities": [
+    {
+      "id": "session",
+      "components": {
+        "rig.meta.named": { "name": "Bizzbee session", "stableId": "session" },
+        "x.bizzbee.session": {
+          "theme": 0,
+          "view": 2,
+          "search": "",
+          "showDone": false,
+          "filterTag": 0,
+          "selectedId": 0,
+          "dbPath": "data/bizzbee.sqlite"
+        }
+      }
+    },
+    {
+      "id": "app-panel",
+      "components": {
+        "rig.meta.named": { "name": "Bizzbee", "stableId": "app-panel" },
+        "rig.ui.panel": {
+          "role": "bizzbee.app",
+          "order": 0,
+          "visible": true,
+          "preferredWidth": 1440,
+          "preferredHeight": 900
+        }
+      }
+    },
+    {
+      "id": "grp-chrome",
+      "components": {
+        "rig.meta.named": { "name": "Chrome", "stableId": "grp-chrome" },
+        "rig.ui.group": {
+          "panel": "app-panel",
+          "order": 0,
+          "orientation": "horizontal",
+          "collapsed": false
+        }
+      }
+    },
+    {
+      "id": "grp-views",
+      "components": {
+        "rig.meta.named": { "name": "Views", "stableId": "grp-views" },
+        "rig.ui.group": {
+          "panel": "app-panel",
+          "order": 1,
+          "orientation": "vertical",
+          "collapsed": false
+        }
+      }
+    },
+    {
+      "id": "grp-editor",
+      "components": {
+        "rig.meta.named": { "name": "Editor", "stableId": "grp-editor" },
+        "rig.ui.group": {
+          "panel": "app-panel",
+          "order": 2,
+          "orientation": "vertical",
+          "collapsed": false
+        }
+      }
+    },
+    {
+      "id": "ctrl-theme",
+      "components": {
+        "rig.meta.named": { "name": "Theme", "stableId": "ctrl-theme" },
+        "rig.ui.control": {
+          "panel": "app-panel",
+          "group": "grp-chrome",
+          "order": 0,
+          "target": "session",
+          "propertyKey": "theme",
+          "type": "int",
+          "min": 0,
+          "max": 1,
+          "enabled": true,
+          "readOnly": false,
+          "options": ["Dark", "Light"],
+          "widget": "dropdown"
+        }
+      }
+    },
+    {
+      "id": "ctrl-search",
+      "components": {
+        "rig.meta.named": { "name": "Search", "stableId": "ctrl-search" },
+        "rig.ui.control": {
+          "panel": "app-panel",
+          "group": "grp-chrome",
+          "order": 1,
+          "target": "session",
+          "propertyKey": "search",
+          "type": "string",
+          "enabled": true,
+          "readOnly": false,
+          "widget": "field"
+        }
+      }
+    },
+    {
+      "id": "ctrl-view",
+      "components": {
+        "rig.meta.named": { "name": "View", "stableId": "ctrl-view" },
+        "rig.ui.control": {
+          "panel": "app-panel",
+          "group": "grp-views",
+          "order": 0,
+          "target": "session",
+          "propertyKey": "view",
+          "type": "int",
+          "min": 0,
+          "max": 5,
+          "enabled": true,
+          "readOnly": false,
+          "options": ["Inbox", "Today", "Forecast", "Projects", "Outline", "Done"],
+          "widget": "dropdown"
+        }
+      }
+    },
+    {
+      "id": "ctrl-done",
+      "components": {
+        "rig.meta.named": { "name": "Show done", "stableId": "ctrl-done" },
+        "rig.ui.control": {
+          "panel": "app-panel",
+          "group": "grp-views",
+          "order": 1,
+          "target": "session",
+          "propertyKey": "showDone",
+          "type": "bool",
+          "enabled": true,
+          "readOnly": false,
+          "widget": "toggle"
+        }
+      }
+    },
+    {
+      "id": "ctrl-tag",
+      "components": {
+        "rig.meta.named": { "name": "Tag filter", "stableId": "ctrl-tag" },
+        "rig.ui.control": {
+          "panel": "app-panel",
+          "group": "grp-views",
+          "order": 2,
+          "target": "session",
+          "propertyKey": "filterTag",
+          "type": "int",
+          "min": 0,
+          "enabled": true,
+          "readOnly": false,
+          "widget": "dropdown"
+        }
+      }
+    },
+    {
+      "id": "act-new",
+      "components": {
+        "rig.meta.named": { "name": "New task", "stableId": "act-new" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-chrome",
+          "order": 2,
+          "actionId": "bizzbee.newTask",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "act-child",
+      "components": {
+        "rig.meta.named": { "name": "New child", "stableId": "act-child" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-chrome",
+          "order": 3,
+          "actionId": "bizzbee.newChild",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "act-flag",
+      "components": {
+        "rig.meta.named": { "name": "Flag", "stableId": "act-flag" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-chrome",
+          "order": 4,
+          "actionId": "bizzbee.flag",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "act-save",
+      "components": {
+        "rig.meta.named": { "name": "Save", "stableId": "act-save" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-editor",
+          "order": 0,
+          "actionId": "bizzbee.save",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "act-indent",
+      "components": {
+        "rig.meta.named": { "name": "Indent", "stableId": "act-indent" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-editor",
+          "order": 1,
+          "actionId": "bizzbee.indent",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "act-outdent",
+      "components": {
+        "rig.meta.named": { "name": "Outdent", "stableId": "act-outdent" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-editor",
+          "order": 2,
+          "actionId": "bizzbee.outdent",
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "act-delete",
+      "components": {
+        "rig.meta.named": { "name": "Delete", "stableId": "act-delete" },
+        "rig.ui.action": {
+          "panel": "app-panel",
+          "group": "grp-editor",
+          "order": 3,
+          "actionId": "bizzbee.delete",
+          "enabled": true
+        }
+      }
+    }
+  ]
+}
